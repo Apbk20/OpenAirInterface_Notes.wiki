@@ -2,6 +2,7 @@
 My notes from working with the OpenAirInterface
 
 # setup of gNB
+Based on https://gitlab.eurecom.fr/oai/openairinterface5g/-/blob/develop/radio/rfsimulator/README.md
 navigate to location of openairinterface5g
 ```cd openairinterface5g/cmake_targes```
 
