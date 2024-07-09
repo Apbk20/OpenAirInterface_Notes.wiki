@@ -1,0 +1,1 @@
+Ran Intelligent Controller (RIC) can be used to optimize the network through, eg. slicing where Reasourses is allocated to difference users based on the used case or the scenario. In an emergency first responders may given more resources.  
