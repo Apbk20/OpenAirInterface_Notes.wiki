@@ -71,23 +71,103 @@ resart the ue 'AT+CFUN=1,1'
 When the UE is on agin the UE should be reqistred on the core network verify with 
 'docker logs oai-amf --follow' on the terminal with core network
 output should be:
-
-|------------------------------------------------------------------------------------------------------------------------------------------------------------|
-   |----------------------------------------------------------------------gNBs Information---------------------------------------------------------------------|
-   |  Index |               Status               |              Global Id             |              gNB Name              |                PLMN                |
-   |    1   |              Connected             |               0xE000               |               gNB-OAI              |               001,01               |
-   |------------------------------------------------------------------------------------------------------------------------------------------------------------|
-
-   |-----------------------------------------------------------------------------------------------------------------------------------------------------------|
-   |---------------------------------------------------------------------UEs Information----------------------------------------------------------------------|
-   |  Index |     5GMM State     |        IMSI        |        GUTI        |   RAN UE NGAP ID   |   AMF UE NGAP ID   |        PLMN        |       Cell Id      |
-   |    1   |   5GMM-REGISTERED  |   001010000000001  |00101010041000000010|        0x01        |        0x1A        |       001,01       |      0xE00000      |
-|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
-´´´
-
-
+![image](https://github.com/user-attachments/assets/f4da152c-14fa-4c46-8ea7-0062e39a61c8)
 
 ### Setup of modem
+First check if you can see the modem 'mmcli --list-modems'
+output should be 
+```consol	
+/org/freedesktop/ModemManager1/Modem/1 [Quectel] RM500Q-GL
+```
+
+modem number is 1 in the case above. You can see this by /org/freedesktop/ModemManager1/Modem/[MODEM NO.] [Quectel] RM500Q-GL
+
+Now connect the MODEM 'mmcli -m [MODEM NO.] --simple-connect="apn=oai,ip-type=ipv4'   
+
+Check the status of the UE:
+'mmcli -m [MODEM NR]
+
+You must now see this
+  -----------------------------------
+  Status   |                    lock: sim-pin2
+           |          unlock retries: sim-pin (3), sim-puk (10), sim-pin2 (3), sim-puk2 (10)
+           |                   state: connected
+           |             power state: on
+           |             access tech: 5gnr
+           |          signal quality: 50% (recent)
+  -----------------------------------
+
+Other interesting result from that command, keep in mind /0
+
+  Bearer   |                   paths: /org/freedesktop/ModemManager1/Bearer/0
+  
+ 
+OPS: 
+ mmcli -m 3 --create-bearer='apn=oai,ip-type=ipv4'
+if no bearer you must create one
+	mmcli -m [?1?] --create-bearer='apn=oai,ip-type=ipv4'
+
+if not connected but registed 
+	sudo ifconfig wwan0 up 
+	sudo dhclient wwan0
+	ifconfig 
+		Verify that a network called wwan0 is pressent
+	mmcli -m 1 --simple-connect="apn=oai,ip-type=ipv4"
+
+
+mmcli -m 1 -b 0        
+OPS: mmcli -m [?1?] -b [?2?]  where ?2? is /org/freedesktop/ModemManager1/Bearer/[?2?]
+
+		
+# address is the relevant information here, 10.0.0.2
+
+  ------------------------------------
+  General            |           path: /org/freedesktop/ModemManager1/Bearer/0
+                     |           type: default
+  ------------------------------------
+  Status             |      connected: yes
+                     |      suspended: no
+                     |    multiplexed: no
+                     |      interface: wwan0
+                     |     ip timeout: 20
+  ------------------------------------
+  Properties         |            apn: oai
+                     |        roaming: allowed
+                     |        ip type: ipv4
+  ------------------------------------
+  IPv4 configuration |         method: static
+                     |        address: 10.0.0.2 
+                     |         prefix: 30
+                     |        gateway: 10.0.0.1
+                     |            dns: 1.1.1.1
+                     |            mtu: 1500
+  ------------------------------------
+  Statistics         |     start date: 2024-07-10T10:56:34Z
+                     |       duration: 359
+                     |       attempts: 1
+                     | total-duration: 359
+                     
+                     
+$sudo ip link set wwan0 up # we set interface to up
+
+$sudo  ip addr add 10.0.0.2/32 dev wwan0 # ind interface to the given IP above
+
+ifconfig
+	wwan0: flags=4305<UP,POINTOPOINT,RUNNING,NOARP,MULTICAST>  mtu 1500
+		inet 10.0.0.2  netmask 255.255.255.255  destination 10.0.0.2
+		inet6 fe80::11b1:3222:5273:a28c  prefixlen 64  scopeid 0x20<link>
+		unspec 00-00-00-00-00-00-00-00-00-00-00-00-00-00-00-00  txqueuelen 1000  (UNSPEC)
+		RX packets 23  bytes 1932 (1.9 KB)
+		RX errors 0  dropped 0  overruns 0  frame 0
+		TX packets 30  bytes 2268 (2.2 KB)
+		TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+	
+
+
+ping 192.168.71.135 -I wwan0 # ext-dn ip
+ping 10.0.0.1 -I wwan0 # for the upf ip
+
+# Can use metric to control importance of interface
 
 
 
