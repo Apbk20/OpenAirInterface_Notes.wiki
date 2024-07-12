@@ -74,6 +74,8 @@ output should be:
 ![image](https://github.com/user-attachments/assets/f4da152c-14fa-4c46-8ea7-0062e39a61c8)
 
 ### Setup of modem
+Add a APN called oai in the GUI Network interface
+
 First check if you can see the modem 'mmcli --list-modems'
 output should be 
 ```consol	
@@ -172,8 +174,9 @@ You should be able to ping the Core Network ect-dn and UPF
 ```
 ping 192.168.71.135 -I wwan0 
 ping 10.0.0.1 -I wwan0
-``
+```
 
+Every thing should be working now.
 
 
 
