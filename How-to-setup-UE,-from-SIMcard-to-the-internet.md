@@ -71,7 +71,7 @@ resart the ue 'AT+CFUN=1,1'
 When the UE is on agin the UE should be reqistred on the core network verify with 
 'docker logs oai-amf --follow' on the terminal with core network
 output should be:
-   '''
+´´´
 |------------------------------------------------------------------------------------------------------------------------------------------------------------|
    |----------------------------------------------------------------------gNBs' Information---------------------------------------------------------------------|
    |  Index |               Status               |              Global Id             |              gNB Name              |                PLMN                |
@@ -83,7 +83,7 @@ output should be:
    |  Index |     5GMM State     |        IMSI        |        GUTI        |   RAN UE NGAP ID   |   AMF UE NGAP ID   |        PLMN        |       Cell Id      |
    |    1   |   5GMM-REGISTERED  |   001010000000001  |00101010041000000010|        0x01        |        0x1A        |       001,01       |      0xE00000      |
 |-----------------------------------------------------------------------------------------------------------------------------------------------------------|
-'''
+´´´
 
 
 
