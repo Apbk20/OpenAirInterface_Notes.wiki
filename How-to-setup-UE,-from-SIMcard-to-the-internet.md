@@ -148,7 +148,7 @@ Address is the relevant information here, 10.0.0.2
                      |       duration: 359
                      |       attempts: 1
                      | total-duration: 359
-``           
+```
 
 Set up IP LINK                      
 
