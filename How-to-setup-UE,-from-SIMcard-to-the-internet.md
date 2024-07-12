@@ -1,5 +1,6 @@
 # Introduction
 Here I will walk through how to setup a UE:
+I assume you have already set up a oai-5G core network. [How to set up OAI-5GCN](https://gitlab.eurecom.fr/oai/openairinterface5g/-/blob/develop/doc/NR_SA_Tutorial_OAI_CN5G.md)
 
 # Setup
 ## Sim-card
