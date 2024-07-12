@@ -62,7 +62,9 @@ Check the setup with
 ```AT+CGDCONT?```
 
 Where we should see the output 
-
+```consol
++CGDCONT: 1,"IP","oai","0.0.0.0",0,0,0,0,,,,,,,,,"",,,,0
+```
 
 
 
