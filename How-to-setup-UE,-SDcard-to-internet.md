@@ -14,10 +14,13 @@ Extract files, in the folder recompile the machine
 ```
 rm program_uicc ; make program_uicc
 ```
-After which we are ready to program the simcard with the following command.
-To which values to program the card with, navigate to the oai_db.sql database which in the 5gCN example is at 
-/oai-cn5g/database$ 
-or in the 
+After which we are ready to program the simcard with the following command:
+```
+sudo ./program_uicc --adm 12345678 --imsi [ueid] --isdn [LAST 8 of ueID] --acc 0001 --key fec86ba6eb707ed08905757b1bb44b8f --opc C42449363BBAD02B66D16BC975D77CC1 -spn "OpenAirInterface" --authenticate
+
+``` 
+To which the UEid to program the card with is found in the oai_db.sql database which is in the 5gCN example is at 
+/oai-cn5g/database 
 
 ```
 INSERT INTO `AuthenticationSubscription` (`ueid`, `authenticationMethod`, `encPermanentKey`, `protectionParameterId`, `sequenceNumber`, `authenticationManagementField`, `algorithmId`, `encOpcKey`, `encTopcKey`, `vectorGenerationInHss`, `n5gcAuthMethod`, `rgAuthenticationInd`, `supi`) VALUES
@@ -31,14 +34,10 @@ INSERT INTO `AuthenticationSubscription` (`ueid`, `authenticationMethod`, `encPe
 
 ```
 
-```
-sudo ./program_uicc --adm 12345678 --imsi [ueid] --isdn [LAST 8 of ueID] --acc 0001 --key fec86ba6eb707ed08905757b1bb44b8f --opc C42449363BBAD02B66D16BC975D77CC1 -spn "OpenAirInterface" --authenticate
 
-``` 
-
-
-example 
+a example can be: 
 ```
 sudo ./program_uicc --adm 12345678 --imsi 001010000000001 --isdn 00000001 --acc 0001 --key fec86ba6eb707ed08905757b1bb44b8f --opc C42449363BBAD02B66D16BC975D77CC1 -spn "OpenAirInterface" --authenticate
 
 ```
+**IF MULTIPULL UE's IS USED ENSUR imsi and isdn IS DIFFERENT**
