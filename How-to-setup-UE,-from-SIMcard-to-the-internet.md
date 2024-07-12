@@ -41,10 +41,11 @@ sudo ./program_uicc --adm 12345678 --imsi 001010000000001 --isdn 00000001 --acc 
 ```
 **IF MULTIPULL UE's IS USED ENSUR imsi and isdn IS DIFFERENT**
 
+
 ## UE setup
 Inset the SIM card into the modem, and connect the modem to the PC over USB
 **INSET FOTO**
-
+### AT COMANDS
 First we must configure the UE using AT commands
 
 ```
@@ -65,6 +66,27 @@ Where we should see the output
 ```consol
 +CGDCONT: 1,"IP","oai","0.0.0.0",0,0,0,0,,,,,,,,,"",,,,0
 ```
+resart the ue 'AT+CFUN=1,1' 
+
+When the UE is on agin the UE should be reqistred on the core network verify with 
+'docker logs oai-amf --follow' on the terminal with core network
+output should be:
+   |------------------------------------------------------------------------------------------------------------------------------------------------------------|
+   |----------------------------------------------------------------------gNBs' Information---------------------------------------------------------------------|
+   |  Index |               Status               |              Global Id             |              gNB Name              |                PLMN                |
+   |    1   |              Connected             |               0xE000               |               gNB-OAI              |               001,01               |
+   |------------------------------------------------------------------------------------------------------------------------------------------------------------|
+
+   |-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+   |---------------------------------------------------------------------UEs' Information----------------------------------------------------------------------|
+   |  Index |     5GMM State     |        IMSI        |        GUTI        |   RAN UE NGAP ID   |   AMF UE NGAP ID   |        PLMN        |       Cell Id      |
+   |    1   |   5GMM-REGISTERED  |   001010000000001  |00101010041000000010|        0x01        |        0x1A        |       001,01       |      0xE00000      |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+
+
+
+
+### Setup of modem
 
 
 
