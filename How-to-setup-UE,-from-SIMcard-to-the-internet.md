@@ -1,9 +1,9 @@
 # Introduction
-Here I will walk through how to setup a UE:
+Here I will walk through how to setup a UE on a LINUX PC:
 I assume you have already set up a oai-5G core network. [How to set up OAI-5GCN](https://gitlab.eurecom.fr/oai/openairinterface5g/-/blob/develop/doc/NR_SA_Tutorial_OAI_CN5G.md)
 
 # Setup
-## Sim-card
+## Sim-card setup
 The setup of the Sim card is based on the following [Open cell project](https://open-cells.com/index.php/uiccsim-programing/)
 You will need:
 Sim card and reader
@@ -16,10 +16,8 @@ Extract files, in the folder recompile the machine
 rm program_uicc ; make program_uicc
 ```
 After which we are ready to program the simcard with the following command:
-```
-sudo ./program_uicc --adm 12345678 --imsi [ueid] --isdn [LAST 8 of ueID] --acc 0001 --key fec86ba6eb707ed08905757b1bb44b8f --opc C42449363BBAD02B66D16BC975D77CC1 -spn "OpenAirInterface" --authenticate
+`sudo ./program_uicc --adm 12345678 --imsi [ueid] --isdn [LAST 8 of ueID] --acc 0001 --key fec86ba6eb707ed08905757b1bb44b8f --opc C42449363BBAD02B66D16BC975D77CC1 -spn "OpenAirInterface" --authenticate`
 
-``` 
 To which the UEid to program the card with is found in the oai_db.sql database which is in the 5gCN example is at 
 /oai-cn5g/database 
 
@@ -42,3 +40,33 @@ sudo ./program_uicc --adm 12345678 --imsi 001010000000001 --isdn 00000001 --acc 
 
 ```
 **IF MULTIPULL UE's IS USED ENSUR imsi and isdn IS DIFFERENT**
+
+## UE setup
+Inset the SIM card into the modem, and connect the modem to the PC over USB
+**INSET FOTO**
+
+First we must configure the UE using AT commands
+
+```
+sudo apt install minicom ; minicom -s
+``` 
+
+In the serial port setup change the serial device to the UE, and set the Bps/par/bits to 115200 8N1 
+in the serial port write 
+```
+AT+CGDCONT=1,"IP","oai"
+AT+CGDCONT=2
+AT+CGDCONT=3
+```
+Check the setup with
+```AT+CGDCONT?```
+
+Where we should see the output 
+
+
+
+
+
+
+
+
