@@ -82,12 +82,14 @@ output should be
 
 modem number is 1 in the case above. You can see this by /org/freedesktop/ModemManager1/Modem/[MODEM NO.] [Quectel] RM500Q-GL
 
-Now connect the MODEM 'mmcli -m [MODEM NO.] --simple-connect="apn=oai,ip-type=ipv4'   
+Now connect the MODEM 
+`mmcli -m [MODEM NO.] --simple-connect="apn=oai,ip-type=ipv4`   
 
 Check the status of the UE:
-'mmcli -m [MODEM NR]
+`mmcli -m [MODEM NR]`
 
 You must now see this
+```consol
   -----------------------------------
   Status   |                    lock: sim-pin2
            |          unlock retries: sim-pin (3), sim-puk (10), sim-pin2 (3), sim-puk2 (10)
@@ -96,31 +98,31 @@ You must now see this
            |             access tech: 5gnr
            |          signal quality: 50% (recent)
   -----------------------------------
-
-Other interesting result from that command, keep in mind /0
-
+```
+Other interesting result from that command, keep in mind. Here the **BEARER NO. = 0** as indicated by /0
+```consol
   Bearer   |                   paths: /org/freedesktop/ModemManager1/Bearer/0
-  
- 
-OPS: 
- mmcli -m 3 --create-bearer='apn=oai,ip-type=ipv4'
-if no bearer you must create one
-	mmcli -m [?1?] --create-bearer='apn=oai,ip-type=ipv4'
+```
+#### IF YOU DID NOT SEE THE RESULT START
+If there is no bearer we first create on
+´ mmcli -m [MODEM NO.] --create-bearer='apn=oai,ip-type=ipv4' `
 
 if not connected but registed 
-	sudo ifconfig wwan0 up 
-	sudo dhclient wwan0
-	ifconfig 
-		Verify that a network called wwan0 is pressent
-	mmcli -m 1 --simple-connect="apn=oai,ip-type=ipv4"
+```
+sudo ifconfig wwan0 up 
+sudo dhclient wwan0
+ifconfig
+```
+Verify that a network called wwan0 is present, after witch connect again
+` mmcli -m 1 --simple-connect="apn=oai,ip-type=ipv4" `
 
+#### IF YOU DID NOT SEE THE RESULT STOP
+Check Bearer information
 
-mmcli -m 1 -b 0        
-OPS: mmcli -m [?1?] -b [?2?]  where ?2? is /org/freedesktop/ModemManager1/Bearer/[?2?]
+`mmcli -m [MODEM NO.] -b [BEARER NO.]`        
 
-		
-# address is the relevant information here, 10.0.0.2
-
+Address is the relevant information here, 10.0.0.2
+```consol
   ------------------------------------
   General            |           path: /org/freedesktop/ModemManager1/Bearer/0
                      |           type: default
@@ -146,13 +148,17 @@ OPS: mmcli -m [?1?] -b [?2?]  where ?2? is /org/freedesktop/ModemManager1/Bearer
                      |       duration: 359
                      |       attempts: 1
                      | total-duration: 359
-                     
-                     
-$sudo ip link set wwan0 up # we set interface to up
+``            
 
-$sudo  ip addr add 10.0.0.2/32 dev wwan0 # ind interface to the given IP above
+Set up IP LINK                      
 
+```
+sudo ip link set wwan0 up # we set interface to up
+sudo  ip addr add 10.0.0.2/32 dev wwan0 # ind interface to the given IP above
 ifconfig
+```
+You should now se 
+```Consol
 	wwan0: flags=4305<UP,POINTOPOINT,RUNNING,NOARP,MULTICAST>  mtu 1500
 		inet 10.0.0.2  netmask 255.255.255.255  destination 10.0.0.2
 		inet6 fe80::11b1:3222:5273:a28c  prefixlen 64  scopeid 0x20<link>
@@ -161,13 +167,12 @@ ifconfig
 		RX errors 0  dropped 0  overruns 0  frame 0
 		TX packets 30  bytes 2268 (2.2 KB)
 		TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
-	
-
-
-ping 192.168.71.135 -I wwan0 # ext-dn ip
-ping 10.0.0.1 -I wwan0 # for the upf ip
-
-# Can use metric to control importance of interface
+```
+You should be able to ping the Core Network ect-dn and UPF
+```
+ping 192.168.71.135 -I wwan0 
+ping 10.0.0.1 -I wwan0
+``
 
 
 
