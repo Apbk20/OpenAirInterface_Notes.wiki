@@ -14,10 +14,12 @@ sudo apt install libsctp-dev python3.8 cmake-curses-gui libpcre2-dev python3-dev
 # 2. Deployment
 ## 2.1 OAI RAN
 
-### 2.1.1 Clone the OAI repository
+### 2.1.1 Clone the OAI repository brance rebased-5g-nvs-rc-rf
 ```
 git clone https://gitlab.eurecom.fr/oai/openairinterface5g ~/MR_5GNR_SLicing/oai
 cd ~/MR_5GNR_SLicing/oai
+git fetch origin
+git checkout -b 'rebased-5g-nvs-rc-rf' 'origin/rebased-5g-nvs-rc-rf'
 ```
 ### 2.1.2 Build OAI with E2 Agent
 
