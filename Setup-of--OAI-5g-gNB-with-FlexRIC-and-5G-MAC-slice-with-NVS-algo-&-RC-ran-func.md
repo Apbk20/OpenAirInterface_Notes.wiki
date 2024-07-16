@@ -29,6 +29,13 @@ cd ~/MR_5GNR_SLicing/oai/cmake_targets/
 ./build_oai -w USRP --gNB --build-e2 --ninja -C
 ```
 
+### Change the flexric version used by the gNB 
+```
+~/MR_5GNR_SLicing/oai/openair2/E2AP/flexeic
+git checkout 1f04cc558ebc8da9de6a620762bc02f5db4ecb4aver
+```
+
+
 ## 2.2 FlexRIC
 
 By default, FlexRIC will build the nearRT-RIC with E2AP v2 and KPM v2. If you want a different version, edit the variable E2AP_VERSION and KPM_VERSION at FlexRIC's CMakeLists.txt file. Note that OAI's and FlexRIC's E2AP_VERSION and KPM_VERSION need to match due to O-RAN incompatibilities among versions.
@@ -38,7 +45,7 @@ By default, FlexRIC will build the nearRT-RIC with E2AP v2 and KPM v2. If you wa
 ```
 git clone https://gitlab.eurecom.fr/mosaic5g/flexric flexric
 cd flexric/
-git checkout 70dd779f5339f4dac3ac176a24b49c45046a59fa
+git checkout 1f04cc558ebc8da9de6a620762bc02f5db4ecb4a
 ```
 ### 2.2.2 change FlexRIC.conf IP address
 ```
