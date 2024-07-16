@@ -10,7 +10,7 @@ git checkout release-4.1
 make -j8
 make install
 sudo apt install libsctp-dev python3.8 cmake-curses-gui libpcre2-dev python3-dev
-
+```
 # 2. Deployment
 ## 2.1 OAI RAN
 
@@ -110,4 +110,4 @@ RUs = (
 
 }
 );
-``
+```
