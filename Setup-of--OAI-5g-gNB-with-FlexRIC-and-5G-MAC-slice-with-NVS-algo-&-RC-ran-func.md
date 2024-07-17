@@ -1,3 +1,6 @@
+```
+vinicius.fonsecaesilva@univ-eiffel.fr
+```
 # 1 Install 
 ## 1.1 Install prerequisites and Download the required dependencies.
 
