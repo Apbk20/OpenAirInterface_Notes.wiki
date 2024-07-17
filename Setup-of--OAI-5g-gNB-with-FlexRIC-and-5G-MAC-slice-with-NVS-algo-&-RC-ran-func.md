@@ -34,7 +34,7 @@ cd ~/MR_5GNR_SLicing/oai/cmake_targets/
 ### Change the flexric version used by the gNB 
 ```
 ~/MR_5GNR_SLicing/oai/openair2/E2AP/flexeic
-git checkout 1f04cc558ebc8da9de6a620762bc02f5db4ecb4aver
+git checkout 1f04cc558ebc8da9de6a620762bc02f5db4ecb4a
 ```
 
 
@@ -119,4 +119,10 @@ RUs = (
 
 }
 );
+```
+# Start gNB
+```
+cd ~/MR_5GNR_SLicing/oai/cmake_targets/ran_build/build
+sudo ./nr-softmodem -O ../../../targets/PROJECTS/GENERIC-NR-5GC/CONF/gnb.sa.band77.fr1.273PRB.2x2.usrpn300.conf --sa --usrp-tx-thread-config 1
+
 ```
