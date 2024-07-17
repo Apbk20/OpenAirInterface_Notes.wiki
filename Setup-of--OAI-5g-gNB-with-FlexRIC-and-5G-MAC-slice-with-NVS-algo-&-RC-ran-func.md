@@ -59,7 +59,7 @@ By default the service model libraries will be installed in the path /usr/local/
 
 ### 2.2.3 change FlexRIC.conf IP address
 ```
-nano ~/../../usr/local/etc/flexric/flexric.conf
+sudo nano ~/../../usr/local/etc/flexric/flexric.conf
 ```
 
 In order to configure E2 agent, please, add the following block in OAI's configuration file:
