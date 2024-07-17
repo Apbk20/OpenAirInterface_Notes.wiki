@@ -49,21 +49,18 @@ git clone https://gitlab.eurecom.fr/mosaic5g/flexric flexric
 cd flexric/
 git checkout 1f04cc558ebc8da9de6a620762bc02f5db4ecb4a
 ```
-### 2.2.2 change FlexRIC.conf IP address
-```
-code flexric.conf
-```
-
-### 2.2.3 Build FlexRIC
+### 2.2.2 Build FlexRIC
 ```
 cd flexric && mkdir build && cd build && cmake .. && make -j8
-```
-### 2.2.4 Installation of Service Models (SMs)
-```
 sudo make install
+ctest
 ```
 By default the service model libraries will be installed in the path /usr/local/lib/flexric while the configuration file in /usr/local/etc/flexric.
 
+### 2.2.3 change FlexRIC.conf IP address
+```
+nano ~/../../usr/local/etc/flexric/flexric.conf
+```
 
 In order to configure E2 agent, please, add the following block in OAI's configuration file:
 ```
