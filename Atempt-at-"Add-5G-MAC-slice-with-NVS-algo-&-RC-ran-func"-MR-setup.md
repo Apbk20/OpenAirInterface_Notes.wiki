@@ -70,6 +70,13 @@ NEAR_RIC_IP = 192.168.10.15
 [XAPP]
 DB_DIR = /tmp/
 ```
+
+### Change the flexric version used by the gNB 
+```
+~/MAC_slicing_oai_MR/openair2/E2AP/flexeic
+git checkout 01d85049f5196eec77db315bb68747dd1891b1d9
+```
+
 #### 2.2.4 Configure E2 agent, OAI IP addr, and USRP type
 Please, add the following block in OAI's configuration file:
 ```
@@ -195,11 +202,4 @@ base) orandesktop2@orandesktop2-ThinkStation-P520:~/flexric/build/examples$ ./ri
 [iApp]: E42 SETUP-RESPONSE tx
 nearRT-RIC: /home/orandesktop2/flexric/src/lib/e2ap/v2_03/enc/e2ap_msg_enc_asn.c:3165: e2ap_enc_e42_setup_response_asn_pdu: Assertion `sr->len_e2_nodes_conn > 0 && "No global node conected??"' failed.
 Aborted (core dumped)
-```
-
-
-### Change the flexric version used by the gNB 
-```
-~/MAC_slicing_oai_MR/openair2/E2AP/flexeic
-git checkout 01d85049f5196eec77db315bb68747dd1891b1d9
 ```
