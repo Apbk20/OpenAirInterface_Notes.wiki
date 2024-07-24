@@ -18,15 +18,15 @@ sudo apt install libsctp-dev python3.8 cmake-curses-gui libpcre2-dev python3-dev
 
 ### 2.1.1 Clone the OAI repository brance rebased-5g-nvs-rc-rf
 ```
-git clone https://gitlab.eurecom.fr/oai/openairinterface5g ~/MR_5GNR_SLicing/oai
-cd ~/MR_5GNR_SLicing/oai
+git clone https://gitlab.eurecom.fr/oai/openairinterface5g ~/MAC_slicing_oai_MR
+cd ~/MAC_slicing_oai_MR
 git fetch origin
 git checkout 2b588dd4540dc6dca79e7e454e705ce243b88c0c
 
 ```
 ### 2.1.2 Build OAI with E2 Agent
 ```
-cd ~/MR_5GNR_SLicing/oai/cmake_targets/
+cd ~/MAC_slicing_oai_MR/cmake_targets/
 ./build_oai -I 
 ./build_oai -w USRP --gNB --build-e2 --ninja -C
 ```
@@ -64,7 +64,7 @@ DB_DIR = /tmp/
 #### 2.2.4 Configure E2 agent, OAI IP addr, and USRP type
 Please, add the following block in OAI's configuration file:
 ```
-code ~/MR_5GNR_SLicing/oai/targets/PROJECTS/GENERIC-NR-5GC/CONF/gnb.sa.band77.fr1.273PRB.2x2.usrpn300.conf
+code ~/MAC_slicing_oai_MR/targets/PROJECTS/GENERIC-NR-5GC/CONF/gnb.sa.band77.fr1.273PRB.2x2.usrpn300.conf
 ```
 ```
 e2_agent = {
@@ -111,7 +111,7 @@ RUs = (
 ```
 # Start gNB
 ```
-cd ~/MR_5GNR_SLicing/oai/cmake_targets/ran_build/build
+cd ~/MAC_slicing_oai_MR/cmake_targets/ran_build/build
 sudo ./nr-softmodem -O ../../../targets/PROJECTS/GENERIC-NR-5GC/CONF/gnb.sa.band77.fr1.273PRB.2x2.usrpn300.conf --sa --usrp-tx-thread-config 1
 
 ```
@@ -191,6 +191,6 @@ Aborted (core dumped)
 
 ### Change the flexric version used by the gNB 
 ```
-~/MR_5GNR_SLicing/oai/openair2/E2AP/flexeic
+~/MAC_slicing_oai_MR/openair2/E2AP/flexeic
 git checkout 01d85049f5196eec77db315bb68747dd1891b1d9
 ```
