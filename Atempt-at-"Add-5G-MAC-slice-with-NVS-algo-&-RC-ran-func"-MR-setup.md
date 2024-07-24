@@ -44,6 +44,10 @@ git checkout 01d85049f5196eec77db315bb68747dd1891b1d9
 ```
 cd ~/flexric/examples/xApp/c/ctrl/
 ```
+Insert the following into line 131
+```
+char plmnid_str[] = "00101";
+```
 
 ### 2.2.2 Build FlexRIC
 ```
