@@ -126,8 +126,7 @@ RUs = (
 );
 ```
 
-# 5G CN
-## setup
+# 3 5G CN setup 
 I am using this tutorial 
 
 [5G CN toturial](https://gitlab.eurecom.fr/oai/openairinterface5g/-/blob/develop/doc/NR_SA_Tutorial_OAI_CN5G.md?ref_type=heads)
@@ -144,7 +143,8 @@ code ~/MAC_slicing_oai_MR/doc/tutorial_resources/oai-cn5g/conf/config.yaml
 ```
 code ~/MAC_slicing_oai_MR/doc/tutorial_resources/oai-cn5g/docker-compose.yaml
 ```
-## Start core Network
+# 4 Testing 
+## 4.1 Start core Network
 ```
 cd ~/MAC_slicing_oai_MR/doc/tutorial_resources/oai-cn5g/
 docker compose up -d
@@ -161,13 +161,17 @@ Monitor AMF
 docker logs oai-upf -f
 ```
 
-
-# Start gNB
+## 4.2 Start gNB
+in a new terminal 
 ```
 cd ~/MAC_slicing_oai_MR/cmake_targets/ran_build/build
 sudo ./nr-softmodem -O ../../../targets/PROJECTS/GENERIC-NR-5GC/CONF/gnb.sa.band77.fr1.273PRB.2x2.usrpn300.conf --sa --usrp-tx-thread-config 1
 
 ```
+
+## 4.3 start flexric
+In a new terminal 
+ 
 
 
 ERROR
