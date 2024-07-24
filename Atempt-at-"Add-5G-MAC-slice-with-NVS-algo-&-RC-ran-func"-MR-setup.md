@@ -125,25 +125,48 @@ RUs = (
 }
 );
 ```
-# Start gNB
-```
-cd ~/MAC_slicing_oai_MR/cmake_targets/ran_build/build
-sudo ./nr-softmodem -O ../../../targets/PROJECTS/GENERIC-NR-5GC/CONF/gnb.sa.band77.fr1.273PRB.2x2.usrpn300.conf --sa --usrp-tx-thread-config 1
 
-```
-
-# start 5G CN
+# 5G CN
+## setup
 I am using this tutorial 
 
 [5G CN toturial](https://gitlab.eurecom.fr/oai/openairinterface5g/-/blob/develop/doc/NR_SA_Tutorial_OAI_CN5G.md?ref_type=heads)
 
 ```
-cd ~/oai-cn5g
+cd ~/MAC_slicing_oai_MR/doc/tutorial_resources/oai-cn5g/
+docker compose pull
+```
+Change all xxx.xxx.70.xxx to xxx.xxx.71.xxx and 127.0.0.1 to 192.168.10.15 in 
 
 ```
+code ~/MAC_slicing_oai_MR/doc/tutorial_resources/oai-cn5g/conf/config.yaml
+```
+```
+code ~/MAC_slicing_oai_MR/doc/tutorial_resources/oai-cn5g/docker-compose.yaml
+```
+## Start core Network
+```
+cd ~/MAC_slicing_oai_MR/doc/tutorial_resources/oai-cn5g/
+docker compose up -d
+```
+Wait a few seconds.
+comfirm it is set up correct 
 
 ```
-docker
+cd ~/MAC_slicing_oai_MR/doc/tutorial_resources/oai-cn5g/
+docker compose ps -a
+```
+Monitor AMF
+```
+docker logs oai-upf -f
+```
+
+
+# Start gNB
+```
+cd ~/MAC_slicing_oai_MR/cmake_targets/ran_build/build
+sudo ./nr-softmodem -O ../../../targets/PROJECTS/GENERIC-NR-5GC/CONF/gnb.sa.band77.fr1.273PRB.2x2.usrpn300.conf --sa --usrp-tx-thread-config 1
+
 ```
 
 
