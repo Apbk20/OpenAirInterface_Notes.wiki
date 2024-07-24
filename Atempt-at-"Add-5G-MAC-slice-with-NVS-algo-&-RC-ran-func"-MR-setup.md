@@ -172,8 +172,7 @@ sudo ./nr-softmodem -O ../../../targets/PROJECTS/GENERIC-NR-5GC/CONF/gnb.sa.band
 In a new terminal 
 
 ## 4.4 Connect COST UE
-Set up the UE as 
-
+Set up the UE as [How-to-setup-UE,-from-SIMcard-to-the-internet](https://github.com/Apbk20/OpenAirInterface_Notes/wiki/How-to-setup-UE,-from-SIMcard-to-the-internet)
 
 ERROR
 ```
