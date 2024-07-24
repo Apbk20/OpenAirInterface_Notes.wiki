@@ -40,6 +40,11 @@ git clone https://gitlab.eurecom.fr/mosaic5g/flexric flexric
 cd flexric/
 git checkout 01d85049f5196eec77db315bb68747dd1891b1d9
 ```
+#### Change the PLMN(line 131) and percentage of PRB for slicing(line 210) for 
+```
+cd ~/flexric/examples/xApp/c/ctrl/
+```
+
 ### 2.2.2 Build FlexRIC
 ```
 cd 
