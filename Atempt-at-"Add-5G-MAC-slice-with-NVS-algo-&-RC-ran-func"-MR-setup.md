@@ -174,8 +174,12 @@ In a new terminal
 ## 4.4 Connect COST UE
 Set up the UE as [How-to-setup-UE,-from-SIMcard-to-the-internet](https://github.com/Apbk20/OpenAirInterface_Notes/wiki/How-to-setup-UE,-from-SIMcard-to-the-internet)
 
-ERROR
 ```
+cd ~/flexric/build/examples/ 
+./ric/nearRT-RIC
+```
+
+# Error code
 (base) orandesktop2@orandesktop2-ThinkStation-P520:~/flexric/build/examples/xApp/c/ctrl$ ./xapp_rc_slice_ctrl
 [UTIL]: Setting the config -c file to /usr/local/etc/flexric/flexric.conf
 [UTIL]: Setting path -p for the shared libraries to /usr/local/lib/flexric/
