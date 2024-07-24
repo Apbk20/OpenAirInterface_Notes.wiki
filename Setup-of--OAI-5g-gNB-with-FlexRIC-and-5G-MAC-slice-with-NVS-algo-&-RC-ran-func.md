@@ -199,6 +199,7 @@ nearRT-RIC: /home/orandesktop2/flexric/src/lib/e2ap/v2_03/enc/e2ap_msg_enc_asn.c
 Aborted (core dumped)
 ```
 # ERROR 2
+```
 [NR_MAC]   Frame.Slot 896.0
 UE RNTI b666 CU-UE-ID 2 in-sync PH 30 dB PCMAX 21 dBm, average RSRP -73 (16 meas)
 UE b666: CQI 14, RI 1, PMI (0,3)
