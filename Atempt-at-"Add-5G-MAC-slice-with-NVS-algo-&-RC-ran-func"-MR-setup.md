@@ -51,8 +51,7 @@ char plmnid_str[] = "00101";
 
 ### 2.2.2 Build FlexRIC
 ```
-cd 
-cd flexric && mkdir build && cd build && cmake .. && make -j8
+cd ~/flexric && mkdir build && cd build && cmake .. && make -j8
 sudo make install
 ctest
 ```
