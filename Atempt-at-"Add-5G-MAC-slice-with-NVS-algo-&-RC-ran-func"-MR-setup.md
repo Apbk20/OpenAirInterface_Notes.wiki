@@ -178,7 +178,7 @@ cd ~/flexric/build/examples/
 Set up the UE as [How-to-setup-UE,-from-SIMcard-to-the-internet](https://github.com/Apbk20/OpenAirInterface_Notes/wiki/How-to-setup-UE,-from-SIMcard-to-the-internet)
 
 
-## Error code
+## 4.4.1 Error code UE connected befor xApp
 ```
 [NR_MAC]   [E2-Agent]: RC CONTROL rx, RIC Style Type 2, Action ID 6
 [NR_MAC]   Add default DL slice id 99, label default, sst 0, sd 0, slice sched algo NVS_CAPACITY, pct_reserved 0.05, ue sched algo nr_proportional_fair_wbcqi_dl
@@ -267,11 +267,11 @@ corrupted size vs. prev_size in fastbins
 Aborted
 ```
 
-## Error 2
+## Error 4.4.2 UE connected after xApp
 [Error-2](https://github.com/Apbk20/OpenAirInterface_Notes/blob/main/Error-2.txt)
 
-# Attempt to fix error
-## only one slice 
+# 5. Attempt to fix error
+## 5.1 only one slice 
 change the following in line 195 - 219
 ```
 static
@@ -328,7 +328,7 @@ void gen_rrm_policy_ratio_list(seq_ran_param_t* RRM_Policy_Ratio_List)
   return;
 }
 ```
-### 2.2.2 Build FlexRIC
+### 5.1.1 Build FlexRIC
 ```
 cd ~/flexric && mkdir build && cd build && cmake .. && make -j8
 sudo make install
@@ -336,7 +336,7 @@ ctest
 ```
 By default the service model libraries will be installed in the path /usr/local/lib/flexric while the configuration file in /usr/local/etc/flexric.
 
-### 2.2.3 change FlexRIC.conf IP address
+### 5.1.2 change FlexRIC.conf IP address
 ```
 sudo nano ~/../../usr/local/etc/flexric/flexric.conf
 ```
@@ -348,7 +348,7 @@ NEAR_RIC_IP = 192.168.10.15
 [XAPP]
 DB_DIR = /tmp/
 ```
-### ERROR UE on before xApp
+### 5.1.3 ERROR UE on before xApp
 ```
 [NR_MAC]   Frame.Slot 256.0
 UE RNTI bce1 CU-UE-ID 1 in-sync PH 36 dB PCMAX 21 dBm, average RSRP -72 (16 meas)
@@ -445,7 +445,11 @@ UULLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
 free(): invalid pointer
 Aborted
 ```
-### Error UE on after xApp 
+
+
+
+
+### 5.1.4 Error UE on after xApp 
 ```
 UULLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL[NR_MAC]   Frame.Slot 896.0
 
@@ -697,4 +701,10 @@ UE 23b4: LCID 4: TX              0 RX              0 bytes
 [NR_MAC]   No CU UE ID stored for UE RNTI 33d2, adding CU UE ID 1
 free(): invalid pointer
 Aborted
+```
+
+## 5.2 Add SD = 1 to UE in database 
+navigate to 
+```
+code  ~/MAC_slicing_oai_MR/doc/tutorial_resources/oai-cn5g/database/oai_db.sql
 ```
