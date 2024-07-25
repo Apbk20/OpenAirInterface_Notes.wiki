@@ -269,7 +269,7 @@ Aborted
 ```
 
 ## Error 2
-
+[Error-2](https://github.com/Apbk20/OpenAirInterface_Notes/blob/main/Error-2.txt)
 
 # Attempt to fix error
 ## only one slice 
