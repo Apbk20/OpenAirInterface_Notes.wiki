@@ -273,7 +273,7 @@ Aborted
 
 # Attempt to fix error
 ## only one slice 
-Insert the following in line 195 - 219
+change the following in line 195 - 219
 ```
 static
 void gen_rrm_policy_ratio_list(seq_ran_param_t* RRM_Policy_Ratio_List)
@@ -301,4 +301,31 @@ void gen_rrm_policy_ratio_list(seq_ran_param_t* RRM_Policy_Ratio_List)
   return;
 }
 ```
+to 
+```
+static
+void gen_rrm_policy_ratio_list(seq_ran_param_t* RRM_Policy_Ratio_List)
+{
+  int num_slice = 1;
+  // seq_ran_param_t* RRM_Policy_Ratio_List =  &dst.ran_param[0];
+  RRM_Policy_Ratio_List->ran_param_id = RRM_Policy_Ratio_List_8_4_3_6;
+  RRM_Policy_Ratio_List->ran_param_val.type = LIST_RAN_PARAMETER_VAL_TYPE;
+  RRM_Policy_Ratio_List->ran_param_val.lst = calloc(1, sizeof(ran_param_list_t));
+  assert(RRM_Policy_Ratio_List->ran_param_val.lst != NULL && "Memory exhausted");
+  RRM_Policy_Ratio_List->ran_param_val.lst->sz_lst_ran_param = num_slice;
+  RRM_Policy_Ratio_List->ran_param_val.lst->lst_ran_param = calloc(num_slice, sizeof(lst_ran_param_t));
+  assert(RRM_Policy_Ratio_List->ran_param_val.lst->lst_ran_param != NULL && "Memory exhausted");
 
+  const char* sst_str[] = {"1"};
+  const char* sd_str[] = {"1"};
+  int dedicated_ratio_prb[] = {70};
+  for (int i = 0; i < num_slice; i++) {
+    gen_rrm_policy_ratio_group(&RRM_Policy_Ratio_List->ran_param_val.lst->lst_ran_param[i],
+                               sst_str[i],
+                               sd_str[i],
+                               0, dedicated_ratio_prb[i], 0);
+  }
+
+  return;
+}
+```
