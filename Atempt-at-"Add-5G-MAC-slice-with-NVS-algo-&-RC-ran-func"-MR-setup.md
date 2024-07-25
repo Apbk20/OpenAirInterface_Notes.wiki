@@ -328,3 +328,24 @@ void gen_rrm_policy_ratio_list(seq_ran_param_t* RRM_Policy_Ratio_List)
   return;
 }
 ```
+### 2.2.2 Build FlexRIC
+```
+cd ~/flexric && mkdir build && cd build && cmake .. && make -j8
+sudo make install
+ctest
+```
+By default the service model libraries will be installed in the path /usr/local/lib/flexric while the configuration file in /usr/local/etc/flexric.
+
+### 2.2.3 change FlexRIC.conf IP address
+```
+sudo nano ~/../../usr/local/etc/flexric/flexric.conf
+```
+Insert the following 
+```
+[NEAR-RIC]
+NEAR_RIC_IP = 192.168.10.15
+
+[XAPP]
+DB_DIR = /tmp/
+```
+
