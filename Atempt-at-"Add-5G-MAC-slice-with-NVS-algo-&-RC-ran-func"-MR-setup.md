@@ -7,7 +7,7 @@ cd swig
 git checkout release-4.1 
 ./autogen.sh
 ./configure --prefix=/usr/
-make -j8
+make -j 8
 make install
 sudo apt install libsctp-dev python3.8 cmake-curses-gui libpcre2-dev python3-dev
 ```
@@ -51,7 +51,7 @@ char plmnid_str[] = "00101";
 
 ### 2.2.2 Build FlexRIC
 ```
-cd ~/flexric && mkdir build && cd build && cmake .. && make -j8
+cd ~/flexric && mkdir build && cd build && cmake .. && make -j 8
 sudo make install
 ctest
 ```
