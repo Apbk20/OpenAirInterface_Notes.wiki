@@ -129,7 +129,9 @@ from
 ```
 plmn_list = ({ mcc = 001; mnc = 01; mnc_length = 2; snssaiList = ({ sst = 1; }); });
 ```
-to 
+to
+```
+ 
   plmn_list = ({ 
                 mcc = 001;
                 mnc = 01;
@@ -144,6 +146,7 @@ to
                                 }
                                );
                 });
+```
 
 
 # 3. 5G CN setup 
