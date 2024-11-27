@@ -39,7 +39,7 @@ cd
 git clone https://gitlab.eurecom.fr/mosaic5g/flexric flexric
 cd flexric/
 git checkout 7e2887222eb53bcb52d3032cb7971584e061eece
-# git checkout 01d85049f5196eec77db315bb68747dd1891b1d9
+
 ```
 #### 2.2.2 Change the PLMN(line 131) and percentage of PRB for slicing(line 210) for 
 ```
